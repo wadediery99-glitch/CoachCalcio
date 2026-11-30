@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoachCalcio AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#07110d;color:#fff}
+header{padding:22px;background:#0d1d16;border-bottom:1px solid #21412f}
+.logo{font-size:26px;font-weight:800;color:#35d07f}
+.subtitle{color:#9fb5a8;margin-top:5px}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:#10231a;border:1px solid #244936;border-radius:16px;padding:20px;margin-bottom:18px}
+h1,h2{margin-top:0}
+label{display:block;color:#a9c1b2;margin:12px 0 6px}
+input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #315a42;background:#08150f;color:white;font-size:16px}
+button{background:#25c66d;border:0;color:#041009;font-weight:800;margin-top:16px;cursor:pointer}
+button:hover{background:#39df80}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.stat{background:#0b1912;border-radius:12px;padding:16px}
+.stat strong{display:block;font-size:25px;color:#35d07f}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.player{padding:15px;background:#0b1912;border-radius:12px;border-left:4px solid #25c66d}
+.position{color:#8fa99a;font-size:13px}
+#result{line-height:1.6}
+.plan{padding:12px;margin:9px 0;background:#0b1912;border-radius:10px}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#183c29;color:#62e99b;font-size:12px}
+footer{text-align:center;color:#71877a;padding:25px}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">⚽ CoachCalcio AI</div>
+  <div class="subtitle">Your intelligent football coaching assistant</div>
+</header>
+
+<main>
+
+<section class="card">
+<h1>Coach Dashboard</h1>
+<div class="grid">
+  <div class="stat"><strong>18</strong>Players</div>
+  <div class="stat"><strong>4</strong>Training sessions</div>
+  <div class="stat"><strong>72%</strong>Team fitness</div>
+  <div class="stat"><strong>Next</strong>Match preparation</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🤖 AI Training Planner</h2>
+
+<label>Opponent</label>
+<input id="opponent" placeholder="Example: AC Milan">
+
+<label>Main objective</label>
+<select id="objective">
+<option>Improve attacking</option>
+<option>Improve defending</option>
+<option>Improve passing</option>
+<option>Improve fitness</option>
+<option>Prepare for match</option>
+</select>
+
+<label>Training intensity</label>
+<select id="intensity">
+<option>Low</option>
+<option selected>Medium</option>
+<option>High</option>
+</select>
+
+<button onclick="generatePlan()">Generate AI Training Plan</button>
+
+<div id="result"></div>
+</section>
+
+<section class="card">
+<h2>👥 Squad</h2>
+
+<div class="players">
+<div class="player"><b>Marco Rossi</b><div class="position">GK • Goalkeeper</div></div>
+<div class="player"><b>Luca Bianchi</b><div class="position">CB • Defender</div></div>
+<div class="player"><b>Andrea Romano</b><div class="position">CM • Midfielder</div></div>
+<div class="player"><b>Matteo Conti</b><div class="position">RW • Winger</div></div>
+<div class="player"><b>Davide Ferrari</b><div class="position">ST • Striker</div></div>
+<div class="player"><b>Leo Moretti</b><div class="position">LW • Winger</div></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+CoachCalcio AI • Football coaching platform
+</footer>
+
+<script>
+function generatePlan(){
+ const opponent=document.getElementById("opponent").value || "the next opponent";
+ const objective=document.getElementById("objective").value;
+ const intensity=document.getElementById("intensity").value;
+
+ let drills=[];
+
+ if(objective.includes("attacking")){
+   drills=[
+    "15 min dynamic warm-up",
+    "20 min attacking combinations",
+    "20 min 3v2 finishing situations",
+    "15 min crossing and finishing",
+    "10 min small-sided game"
+   ];
+ }else if(objective.includes("defending")){
+   drills=[
+    "15 min defensive warm-up",
+    "20 min defensive positioning",
+    "20 min pressing and recovery",
+    "15 min 1v1 defensive situations",
+    "10 min transition game"
+   ];
+ }else if(objective.includes("passing")){
+   drills=[
+    "15 min technical warm-up",
+    "20 min passing triangles",
+    "20 min possession game",
+    "15 min one-touch combinations",
+    "10 min positional game"
+   ];
+ }else if(objective.includes("fitness")){
+   drills=[
+    "15 min progressive warm-up",
+    "20 min aerobic intervals",
+    "20 min high-intensity football drills",
+    "15 min sprint repetitions",
+    "10 min recovery"
+   ];
+ }else{
+   drills=[
+    "15 min dynamic warm-up",
+    "20 min tactical organisation",
+    "20 min opponent-specific situations",
+    "20 min match simulation",
+    "10 min recovery"
+   ];
+ }
+
+ document.getElementById("result").innerHTML=
+ `<h3>AI Plan</h3>
+ <p><span class="badge">${intensity} intensity</span></p>
+ <p><b>Opponent:</b> ${opponent}</p>
+ <p><b>Objective:</b> ${objective}</p>`+
+ drills.map((d,i)=>`<div class="plan"><b>${i+1}.</b> ${d}</div>`).join("");
+}
+</script>
+
+</body>
+</html>
