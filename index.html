@@ -51,8 +51,7 @@ footer{text-align:center;padding:25px;color:#73839b;border-top:1px solid #26354d
 </main>
 <footer>© 2026 CoachCalcio</footer>
 <script>
-  
-const API_URL="https://lglicjctvezoqbnzgeq.supabase.co/functions/v1/quick-api";
+   const API_URL="https://lglicjctvezoqbnzgeq.supabase.co/functions/v1/quick-api";
 const messages=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("message"),statusEl=document.getElementById("status"),sendButton=document.getElementById("sendButton");
 function addMessage(text,type){const div=document.createElement("div");div.className="msg "+type;div.textContent=text;messages.appendChild(div);div.scrollIntoView({behavior:"smooth",block:"nearest"});}
 async function sendMessage(text){text=text.trim();if(!text)return;addMessage(text,"user");input.value="";statusEl.textContent="CoachCalcio sta pensando...";sendButton.disabled=true;
