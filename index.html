@@ -24,7 +24,9 @@ form{display:flex;gap:10px;padding:12px 0}
 textarea{flex:1;min-height:55px;border-radius:12px;border:1px solid #33425f;background:#111b2d;color:white;padding:14px;font:inherit}
 .send{background:#5b4bff;color:white;min-width:100px}
 .status{text-align:center;color:#91a0b7;font-size:13px}
-.premium{margin-top:25px;padding:18px;border:1px solid #33425f;border-radius:16px;background:#111b2d;text-align:center}
+.premium{margin-top:25px;padding:20px;border:1px solid #33425f;border-radius:16px;background:#111b2d;text-align:center}
+.premium h2{margin:0 0 8px}
+.premium-button{display:inline-block;margin-top:12px;background:#5b4bff;color:white;text-decoration:none;border-radius:12px;padding:14px 22px;font-weight:bold}
 @media(max-width:650px){h1{font-size:30px}.tools{grid-template-columns:1fr}form{flex-direction:column}.send{width:100%}}
 </style>
 </head>
@@ -46,6 +48,12 @@ textarea{flex:1;min-height:55px;border-radius:12px;border:1px solid #33425f;back
 <button class="send" type="submit">Invia</button>
 </form>
 <div id="status" class="status"></div>
+
+<section class="premium">
+<h2>CoachCalcio Premium</h2>
+<p>Accesso agli strumenti AI di CoachCalcio — 4 € / mese.</p>
+<a class="premium-button" href="https://buy.stripe.com/3cI14naQN3cNdDK0zW00000" target="_blank" rel="noopener">Attiva Premium — 4 €/mese</a>
+</section>
 </main>
 <script>
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
