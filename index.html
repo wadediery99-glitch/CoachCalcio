@@ -49,7 +49,6 @@ textarea{flex:1;min-height:55px;border-radius:12px;border:1px solid #33425f;back
 </main>
 <script>
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
-const API_KEY="sb_publishable_dM-8HeqEmcoxizfuKIp37w_yWRsgyYD";
 const messages=document.getElementById("messages");
 const form=document.getElementById("chatForm");
 const input=document.getElementById("message");
@@ -71,10 +70,7 @@ async function sendMessage(text){
   statusEl.textContent="CoachCalcio sta pensando...";
   try{
     const url=API_URL+"?message="+encodeURIComponent(text);
-    const response=await fetch(url,{
-      method:"GET",
-      headers:{"apikey":API_KEY}
-    });
+    const response=await fetch(url);
     const data=await response.json();
     if(!response.ok){
       throw new Error(data?.details||data?.error||"Errore del server");
