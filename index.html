@@ -168,7 +168,12 @@ div.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function sendMessage(text){text=text.trim();if(!text)return;const selectedLanguage=language.value;addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent="CoachCalcio sta pensando...";try{const languageInstruction=`\n\nIMPORTANT: Rispondi esclusivamente in ${selectedLanguage}. Mantieni la risposta chiara, naturale e completa.`;const response=await fetch(API_URL+"?message="+encodeURIComponent(text+languageInstruction));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent="Riprova tra qualche secondo.";}finally{sendButton.disabled=false;input.focus();}}
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
-document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.prompt;input.focus();document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});}));
+document.querySelectorAll(".tool").forEach((button,index)=>button.addEventListener("click",()=>{
+ const prompts=promptsByLanguage[language.value]||promptsByLanguage["Italiano"];
+ input.value=prompts[index]||button.dataset.prompt;
+ input.focus();
+ document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});
+}));
 input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 language.addEventListener("change",applyLanguage); applyLanguage(); document.getElementById("menuBtn").onclick=function(){document.getElementById("menu").classList.toggle("open");};
 document.querySelectorAll(".menu a").forEach(function(a){a.onclick=function(){document.getElementById("menu").classList.remove("open");};});
