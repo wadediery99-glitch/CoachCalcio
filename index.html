@@ -3,155 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>CoachCalcio — Assistente AI per il calcio</title>
+<meta name="theme-color" content="#07101d">
+<title>CoachCalcio — Il tuo assistente AI per il calcio</title>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#080f1c;color:#fff}
-header{position:sticky;top:0;z-index:10;padding:15px 18px;border-bottom:1px solid #26324a;background:rgba(8,15,28,.94);backdrop-filter:blur(10px)}
-.nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:24px;font-weight:800;letter-spacing:-.4px}
-.badge{font-size:12px;padding:7px 10px;border-radius:999px;background:#16243c;border:1px solid #2d4163;color:#b9c9e5}
-main{max-width:980px;margin:auto;padding:20px 18px 45px}
-.hero{text-align:center;padding:45px 0 25px}
-.eyebrow{display:inline-block;margin-bottom:15px;padding:8px 12px;border-radius:999px;background:#171d42;border:1px solid #3c45a0;color:#cdd0ff;font-size:13px;font-weight:bold}
-h1{font-size:clamp(32px,7vw,52px);line-height:1.04;margin:0 auto 15px;max-width:780px;letter-spacing:-1.5px}
-.hero p{max-width:650px;margin:0 auto;color:#aebbd0;font-size:18px;line-height:1.55}
-.tools-title{font-size:18px;margin:15px 0 12px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
-button{border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:bold;cursor:pointer}
-.tool{background:linear-gradient(180deg,#1a2945,#142139);color:#fff;border:1px solid #304463;text-align:left;min-height:82px;transition:transform .15s,border-color .15s}
-.tool:hover{transform:translateY(-2px);border-color:#5b4bff}
-.tool span{display:block;color:#9eacc2;font-size:12px;margin-top:7px;font-weight:normal}
-.chat{border:1px solid #273754;border-radius:20px;background:#0e1728;padding:18px}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
-.chat-head h2{margin:0;font-size:20px}
-.chat-head small{color:#8e9db5}
-.messages{display:flex;flex-direction:column;gap:12px;margin:14px 0;min-height:12px}
-.msg{padding:15px 16px;border-radius:16px;white-space:pre-wrap;line-height:1.55;box-shadow:0 5px 18px rgba(0,0,0,.12)}
-.user{background:#1b3154;align-self:flex-end;max-width:88%}
-.ai{background:#17233a;border:1px solid #2a3955;max-width:96%}
-form{display:flex;gap:10px;padding:10px 0 4px}
-textarea{flex:1;min-height:64px;max-height:180px;resize:vertical;border-radius:14px;border:1px solid #33425f;background:#0a1322;color:#fff;padding:15px;font:inherit;outline:none}
-textarea:focus{border-color:#5b4bff;box-shadow:0 0 0 3px rgba(91,75,255,.15)}
-.send{background:linear-gradient(135deg,#6a55ff,#5140ed);color:#fff;min-width:105px}
-.send:disabled{opacity:.55;cursor:not-allowed}
-.status{text-align:center;color:#91a0b7;font-size:13px;min-height:18px;padding:4px}
-.premium{margin-top:24px;padding:26px;border:1px solid #3d3f75;border-radius:20px;background:linear-gradient(145deg,#141b35,#10182a);text-align:center;box-shadow:0 15px 45px rgba(0,0,0,.18)}
-.premium-label{display:inline-block;color:#d9d5ff;font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
-.premium h2{margin:0 0 8px;font-size:27px}
-.premium p{color:#aebbd0;font-size:16px;line-height:1.5;margin:0 auto;max-width:560px}
-.premium ul{list-style:none;padding:0;margin:18px auto;display:grid;gap:8px;max-width:420px;color:#d9e1ef}
-.premium li:before{content:"✓";color:#9e92ff;font-weight:bold;margin-right:8px}
-.premium-button{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#6a55ff,#5140ed);color:#fff;text-decoration:none;border-radius:14px;padding:15px 24px;font-weight:bold}
-.footer{text-align:center;color:#65748c;font-size:12px;padding-top:25px}
-@media(max-width:700px){.tools{grid-template-columns:1fr}.tool{min-height:0}form{flex-direction:column}.send{width:100%;min-height:52px}.chat{padding:14px}.hero{padding-top:32px}}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#07101d;color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(7,16,29,.9);backdrop-filter:blur(16px);border-bottom:1px solid #1c2a40}
+.nav{max-width:1080px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:#7b6cff}
+.nav-cta{color:#fff;text-decoration:none;background:#5b4bff;padding:10px 15px;border-radius:10px;font-size:13px;font-weight:700}
+main{max-width:1080px;margin:auto;padding:0 20px 50px}
+.hero{text-align:center;padding:72px 10px 55px}
+.kicker{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #343d7a;background:#151b3b;border-radius:999px;color:#c9c7ff;font-size:12px;font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.02;letter-spacing:-2.5px;max-width:850px;margin:20px auto 18px}
+.hero h1 em{font-style:normal;color:#8275ff}
+.hero p{max-width:650px;margin:auto;color:#aab8cd;font-size:18px;line-height:1.6}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.primary,.secondary{padding:14px 20px;border-radius:12px;text-decoration:none;font-weight:800}
+.primary{background:linear-gradient(135deg,#6b59ff,#5140ee);color:#fff}
+.secondary{border:1px solid #30415f;color:#dce5f4;background:#101b2c}
+.section{margin-top:18px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}
+.section-head h2{margin:0;font-size:22px}
+.section-head p{margin:0;color:#7f8ea5;font-size:13px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool{position:relative;text-align:left;min-height:145px;border:1px solid #293b57;border-radius:18px;background:linear-gradient(145deg,#132139,#0e1929);color:#fff;padding:20px;cursor:pointer;transition:.18s}
+.tool:hover{transform:translateY(-3px);border-color:#5b4bff}
+.icon{font-size:28px;margin-bottom:18px}
+.tool strong{display:block;font-size:16px;margin-bottom:7px}
+.tool small{color:#8f9db3;line-height:1.4}
+.chat{margin-top:28px;border:1px solid #293b57;border-radius:22px;background:#0d1727;padding:18px;box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.chat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chat-title{font-size:18px;font-weight:800}
+.online{font-size:11px;color:#83e0b0;display:flex;align-items:center;gap:5px}
+.online:before{content:"";width:7px;height:7px;border-radius:50%;background:#55d995}
+.messages{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto}
+.msg{padding:14px 15px;border-radius:15px;line-height:1.55;white-space:pre-wrap}
+.user{background:#193154;align-self:flex-end;max-width:88%}
+.ai{background:#17243a;border:1px solid #293b57;max-width:96%}
+.empty{padding:22px 10px;text-align:center;color:#75849b;font-size:14px}
+form{display:flex;gap:10px;margin-top:13px}
+textarea{flex:1;min-height:62px;resize:vertical;border-radius:13px;border:1px solid #30415f;background:#081220;color:#fff;padding:15px;font:inherit;outline:none}
+textarea:focus{border-color:#6b59ff;box-shadow:0 0 0 3px rgba(107,89,255,.14)}
+.send{border:0;border-radius:13px;padding:0 22px;background:linear-gradient(135deg,#6b59ff,#5140ee);color:#fff;font-weight:800;cursor:pointer}
+.send:disabled{opacity:.55}
+.status{text-align:center;min-height:18px;color:#8190a7;font-size:12px;padding-top:7px}
+.premium{margin-top:28px;border:1px solid #5147a8;border-radius:22px;background:radial-gradient(circle at 50% 0,#24245a 0,#111a2c 55%);padding:30px 22px;text-align:center}
+.premium-tag{font-size:11px;font-weight:800;color:#bdb8ff;letter-spacing:1px;text-transform:uppercase}
+.premium h2{font-size:28px;margin:8px 0}
+.premium p{color:#aab8cd;margin:0 auto 18px;max-width:600px;line-height:1.5}
+.benefits{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#dce4f2;font-size:13px;margin-bottom:20px}
+.benefits span:before{content:"✓";color:#9a8fff;font-weight:800;margin-right:6px}
+.premium-button{display:inline-block;background:linear-gradient(135deg,#6b59ff,#5140ee);color:#fff;text-decoration:none;border-radius:12px;padding:14px 24px;font-weight:800}
+.footer{text-align:center;color:#607089;font-size:12px;padding-top:28px}
+@media(max-width:720px){
+main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padding:52px 5px 38px}h1{letter-spacing:-1.6px}.hero p{font-size:16px}.tools{grid-template-columns:1fr}.tool{min-height:105px}.icon{margin-bottom:10px}form{flex-direction:column}.send{min-height:52px}.chat{padding:13px}.benefits{flex-direction:column;gap:9px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="nav">
-<div class="brand">⚽ CoachCalcio</div>
-<div class="badge">AI per allenatori</div>
-</div>
-</header>
+<header><div class="nav"><div class="brand">⚽ Coach<span>Calcio</span></div><a class="nav-cta" href="#premium">Scopri Premium</a></div></header>
 <main>
 <section class="hero">
-<div class="eyebrow">IL TUO ASSISTENTE AI</div>
-<h1>Allena meglio. Prepara prima. Vinci insieme.</h1>
-<p>Crea allenamenti, esercizi e idee tattiche personalizzate con CoachCalcio.</p>
+<div class="kicker">✦ ASSISTENTE AI PER ALLENATORI</div>
+<h1>Il tuo calcio.<br><em>Più semplice.</em> Più organizzato.</h1>
+<p>Progetta allenamenti, crea esercizi e trova idee tattiche in pochi secondi con CoachCalcio.</p>
+<div class="hero-actions"><a class="primary" href="#assistant">Prova l'assistente AI</a><a class="secondary" href="#premium">Scopri Premium</a></div>
 </section>
 
-<div class="tools-title">⚡ Parti da una richiesta</div>
-<section class="tools">
-<button class="tool" data-prompt="Crea un allenamento completo per una squadra U15 di calcio.">🏃 Allenamento U15<span>Una seduta completa e organizzata</span></button>
-<button class="tool" data-prompt="Come posso migliorare il pressing di una squadra di calcio?">🎯 Migliora il pressing<span>Principi ed esercizi pratici</span></button>
-<button class="tool" data-prompt="Dammi 3 esercizi per migliorare il passaggio nel calcio.">⚽ 3 esercizi per il passaggio<span>Idee semplici da usare in campo</span></button>
+<section class="section">
+<div class="section-head"><h2>Inizia da qui</h2><p>Tre strumenti rapidi</p></div>
+<div class="tools">
+<button class="tool" data-prompt="Crea un allenamento completo per una squadra U15 di calcio."><div class="icon">🏃</div><strong>Allenamento U15</strong><small>Una seduta completa, con tempi e obiettivi.</small></button>
+<button class="tool" data-prompt="Come posso migliorare il pressing di una squadra di calcio?"><div class="icon">🎯</div><strong>Migliora il pressing</strong><small>Principi ed esercizi pratici da portare in campo.</small></button>
+<button class="tool" data-prompt="Dammi 3 esercizi per migliorare il passaggio nel calcio."><div class="icon">⚽</div><strong>3 esercizi per il passaggio</strong><small>Idee semplici e immediate per la squadra.</small></button>
+</div>
 </section>
 
-<section class="chat">
-<div class="chat-head"><h2>💬 Assistente CoachCalcio</h2><small>Online</small></div>
-<section id="messages" class="messages"></section>
-<form id="chatForm">
-<textarea id="message" placeholder="Scrivi la tua richiesta..." required></textarea>
-<button class="send" id="sendButton" type="submit">Invia</button>
-</form>
+<section class="chat" id="assistant">
+<div class="chat-top"><div class="chat-title">💬 Assistente CoachCalcio</div><div class="online">AI online</div></div>
+<div id="messages" class="messages"><div class="empty" id="empty">Scrivi una richiesta oppure scegli uno degli strumenti qui sopra.</div></div>
+<form id="chatForm"><textarea id="message" placeholder="Es. Crea un allenamento U13 di 60 minuti..." required></textarea><button class="send" id="sendButton" type="submit">Invia ➤</button></form>
 <div id="status" class="status"></div>
 </section>
 
-<section class="premium">
-<div class="premium-label">⭐ Premium</div>
-<h2>CoachCalcio Premium</h2>
-<p>Porta il tuo modo di allenare a un livello superiore.</p>
-<ul>
-<li>Accesso agli strumenti AI di CoachCalcio</li>
-<li>Allenamenti ed esercizi personalizzati</li>
-<li>Idee tattiche più rapide da preparare</li>
-</ul>
+<section class="premium" id="premium">
+<div class="premium-tag">⭐ CoachCalcio Premium</div>
+<h2>Più strumenti. Meno tempo perso.</h2>
+<p>Porta la preparazione dei tuoi allenamenti a un livello superiore con l'accesso Premium.</p>
+<div class="benefits"><span>Allenamenti personalizzati</span><span>Esercizi e tattica</span><span>Assistente AI</span></div>
 <a class="premium-button" href="https://buy.stripe.com/3cI14naQN3cNdDK0zW00000" target="_blank" rel="noopener">Attiva Premium — 4 €/mese</a>
 </section>
-<div class="footer">CoachCalcio · Assistente AI per il calcio</div>
+<div class="footer">CoachCalcio · Il tuo assistente AI per il calcio</div>
 </main>
-
 <script>
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
-const messages=document.getElementById("messages");
-const form=document.getElementById("chatForm");
-const input=document.getElementById("message");
-const statusEl=document.getElementById("status");
-const sendButton=document.getElementById("sendButton");
-
-function addMessage(text,type){
-  const div=document.createElement("div");
-  div.className="msg "+type;
-  div.textContent=text;
-  messages.appendChild(div);
-  div.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-
-async function sendMessage(text){
-  text=text.trim();
-  if(!text)return;
-  addMessage(text,"user");
-  input.value="";
-  sendButton.disabled=true;
-  statusEl.textContent="CoachCalcio sta pensando...";
-  try{
-    const url=API_URL+"?message="+encodeURIComponent(text);
-    const response=await fetch(url);
-    const data=await response.json();
-    if(!response.ok) throw new Error(data?.details||data?.error||"Errore del server");
-    addMessage(data.reply||"Non ho ricevuto una risposta.","ai");
-    statusEl.textContent="";
-  }catch(error){
-    addMessage("Errore di collegamento: "+error.message,"ai");
-    statusEl.textContent="Controlla il collegamento al backend.";
-  }finally{
-    sendButton.disabled=false;
-    input.focus();
-  }
-}
-
-form.addEventListener("submit",function(e){
-  e.preventDefault();
-  sendMessage(input.value);
-});
-
-document.querySelectorAll(".tool").forEach(function(button){
-  button.addEventListener("click",function(){
-    input.value=button.dataset.prompt;
-    input.focus();
-    input.scrollIntoView({behavior:"smooth",block:"center"});
-  });
-});
-
-input.addEventListener("keydown",function(e){
-  if(e.key==="Enter" && !e.shiftKey){
-    e.preventDefault();
-    form.requestSubmit();
-  }
-});
+const messages=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("message"),statusEl=document.getElementById("status"),sendButton=document.getElementById("sendButton"),empty=document.getElementById("empty");
+function addMessage(text,type){if(empty)empty.remove();const div=document.createElement("div");div.className="msg "+type;div.textContent=text;messages.appendChild(div);div.scrollIntoView({behavior:"smooth",block:"nearest"});}
+async function sendMessage(text){text=text.trim();if(!text)return;addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent="CoachCalcio sta pensando...";try{const response=await fetch(API_URL+"?message="+encodeURIComponent(text));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent="Riprova tra qualche secondo.";}finally{sendButton.disabled=false;input.focus();}}
+form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
+document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.prompt;input.focus();document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});}));
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 </script>
 </body>
 </html>
