@@ -126,6 +126,16 @@ function applyLanguage(){
  cards[0].querySelector("strong").textContent=t.u15; cards[0].querySelector("small").textContent=t.u15d;
  cards[1].querySelector("strong").textContent=t.press; cards[1].querySelector("small").textContent=t.pressd;
  cards[2].querySelector("strong").textContent=t.pass; cards[2].querySelector("small").textContent=t.passd;
+ const promptMap={
+  "Italiano":["Crea un allenamento completo per una squadra U15 di calcio.","Come posso migliorare il pressing di una squadra di calcio?","Dammi 3 esercizi per migliorare il passaggio nel calcio."],
+  "English":["Create a complete training session for an U15 football team.","How can I improve the pressing of a football team?","Give me 3 exercises to improve passing in football."],
+  "Français":["Crée un entraînement complet pour une équipe de football U15.","Comment améliorer le pressing d'une équipe de football ?","Donne-moi 3 exercices pour améliorer les passes au football."],
+  "Español":["Crea un entrenamiento completo para un equipo de fútbol U15.","¿Cómo puedo mejorar la presión de un equipo de fútbol?","Dame 3 ejercicios para mejorar los pases en fútbol."],
+  "Deutsch":["Erstelle ein komplettes Training für eine U15-Fußballmannschaft.","Wie kann ich das Pressing einer Fußballmannschaft verbessern?","Gib mir 3 Übungen zur Verbesserung des Passspiels im Fußball."],
+  "Português":["Cria um treino completo para uma equipa de futebol Sub-15.","Como posso melhorar a pressão de uma equipa de futebol?","Dá-me 3 exercícios para melhorar o passe no futebol."]
+ };
+ const currentPrompts=promptMap[language.value]||promptMap["Italiano"];
+ cards.forEach((card,index)=>{card.dataset.prompt=currentPrompts[index];});
  document.querySelector(".chat-title").textContent="💬 "+t.chat;
  if(empty) empty.textContent=t.empty;
  sendButton.textContent=t.send;
@@ -168,9 +178,8 @@ div.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function sendMessage(text){text=text.trim();if(!text)return;const selectedLanguage=language.value;addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent="CoachCalcio sta pensando...";try{const languageInstruction=`\n\nIMPORTANT: Rispondi esclusivamente in ${selectedLanguage}. Mantieni la risposta chiara, naturale e completa.`;const response=await fetch(API_URL+"?message="+encodeURIComponent(text+languageInstruction));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent="Riprova tra qualche secondo.";}finally{sendButton.disabled=false;input.focus();}}
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
-document.querySelectorAll(".tool").forEach((button,index)=>button.addEventListener("click",()=>{
- const prompts=promptsByLanguage[language.value]||promptsByLanguage["Italiano"];
- input.value=prompts[index]||button.dataset.prompt;
+document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{
+ input.value=button.dataset.prompt||"";
  input.focus();
  document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});
 }));
