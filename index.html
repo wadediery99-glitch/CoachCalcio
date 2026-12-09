@@ -130,7 +130,11 @@ function applyLanguage(){
   "Deutsch":["Erstelle ein komplettes Training für eine U15-Fußballmannschaft.","Wie kann ich das Pressing einer Fußballmannschaft verbessern?","Gib mir 3 Übungen zur Verbesserung des Passspiels im Fußball."],
   "Português":["Cria um treino completo para uma equipa de futebol Sub-15.","Como posso melhorar a pressão de uma equipa de futebol?","Dá-me 3 exercícios para melhorar o passe no futebol."]
  };
- const currentPrompts=promptMap[language.value]||promptMap["Italiano"];
+ const currentPrompts=promptMap[language.value] || [
+   t.u15+" — "+t.u15d,
+   t.press+" — "+t.pressd,
+   t.pass+" — "+t.passd
+ ];
  cards.forEach((card,index)=>{card.dataset.prompt=currentPrompts[index];});
  document.querySelector(".chat-title").textContent="💬 "+t.chat;
  if(empty) empty.textContent=t.empty;
@@ -175,7 +179,7 @@ if(type==="ai"){
 messages.appendChild(div);
 div.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-async function sendMessage(text){text=text.trim();if(!text)return;const selectedLanguage=language.value;addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent="CoachCalcio sta pensando...";try{const languageInstruction=`\n\nIMPORTANT: Rispondi esclusivamente in ${selectedLanguage}. Mantieni la risposta chiara, naturale e completa.`;const response=await fetch(API_URL+"?message="+encodeURIComponent(text+languageInstruction));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent="Riprova tra qualche secondo.";}finally{sendButton.disabled=false;input.focus();}}
+async function sendMessage(text){text=text.trim();if(!text)return;const selectedLanguage=language.value;const t=translations[selectedLanguage]||translations["Italiano"];addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent=t.thinking;try{const languageInstruction=`\n\nIMPORTANT: Rispondi esclusivamente in ${selectedLanguage}. Mantieni la risposta chiara, naturale e completa.`;const response=await fetch(API_URL+"?message="+encodeURIComponent(text+languageInstruction));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent=t.thinking+"…";}finally{sendButton.disabled=false;input.focus();}}
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
 document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{
  input.value=button.dataset.prompt||"";
