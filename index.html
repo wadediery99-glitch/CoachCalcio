@@ -61,7 +61,8 @@ textarea:focus{border-color:#6b59ff;box-shadow:0 0 0 3px rgba(107,89,255,.14)}
 @media(max-width:720px){
 main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padding:52px 5px 38px}h1{letter-spacing:-1.6px}.hero p{font-size:16px}.tools{grid-template-columns:1fr}.tool{min-height:105px}.icon{margin-bottom:10px}form{flex-direction:column}.send{min-height:52px}.chat{padding:13px}.benefits{flex-direction:column;gap:9px}
 }
-</style>
+
+#coachcalcio-login-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}#coachcalcio-login-modal.open{display:flex}.login-box{width:min(420px,100%);box-sizing:border-box;background:#101b2d;border:1px solid #40506d;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-box h3{margin:0 0 8px;font-size:25px}.login-box p{color:#aab6c9;margin:0 0 16px}.login-box input{width:100%;box-sizing:border-box;margin:7px 0;padding:14px;border-radius:12px;border:1px solid #3a4964;background:#091322;color:#fff;font-size:16px}.login-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.login-actions button{border:0;border-radius:12px;padding:13px;font-weight:700;cursor:pointer;background:#5b45f5;color:#fff}.login-actions .secondary{background:#1b2a42}.login-close{float:right;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}.login-status{min-height:22px;margin-top:12px;color:#aab6c9;font-size:14px}</style>
 </head>
 <body>
 <header><div class="nav"><div class="brand">⚽ Coach<span>Calcio</span></div><div class="menu-wrap"><button class="menu-btn" id="menuBtn" aria-label="Apri menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button><nav class="menu" id="menu">
@@ -193,6 +194,23 @@ window.addEventListener("pageshow",applyLanguage);
 applyLanguage();
 document.getElementById("menuBtn").onclick=function(){document.getElementById("menu").classList.toggle("open");};
 document.querySelectorAll(".menu a").forEach(function(a){a.onclick=function(){document.getElementById("menu").classList.remove("open");};});
+
+// Account/Login CoachCalcio
+(function(){
+ const SUPABASE_URL="https://lglicjcstvezoqbnzgeq.supabase.co";
+ const SUPABASE_KEY="sb_publishable_dM-8HeqEmcoxizfuKIp37w_yWRsgyYD";
+ const modal=document.getElementById("coachcalcio-login-modal"),email=document.getElementById("loginEmail"),password=document.getElementById("loginPassword"),status=document.getElementById("loginStatus");
+ const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");setTimeout(()=>email.focus(),50)};
+ const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");status.textContent=""};
+ document.getElementById("loginClose").onclick=close;modal.addEventListener("click",e=>{if(e.target===modal)close()});
+ let clientPromise;function getClient(){if(clientPromise)return clientPromise;clientPromise=new Promise((resolve,reject)=>{if(window.supabase){resolve(window.supabase);return}const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";s.onload=()=>resolve(window.supabase);s.onerror=reject;document.head.appendChild(s)}).then(lib=>lib.createClient(SUPABASE_URL,SUPABASE_KEY));return clientPromise}
+ const menu=document.getElementById("menu"),account=document.createElement("button");account.type="button";account.textContent="👤 Login";account.style.cssText="display:block;width:100%;padding:12px 14px;margin-top:8px;border:0;border-top:1px solid #30405a;background:transparent;color:#eaf0fb;text-align:left;font:inherit;cursor:pointer";if(menu)menu.appendChild(account);account.onclick=()=>{menu.classList.remove("open");open()};
+ document.getElementById("loginBtn").onclick=async()=>{try{status.textContent="Accesso in corso...";const s=await getClient(),r=await s.auth.signInWithPassword({email:email.value.trim(),password:password.value});if(r.error)throw r.error;account.textContent="👤 "+(r.data.user?.email||email.value.trim());status.textContent="Accesso effettuato ✓";setTimeout(close,700)}catch(e){status.textContent=e.message||"Errore di accesso."}};
+ document.getElementById("signupBtn").onclick=async()=>{try{status.textContent="Creazione account...";const s=await getClient(),r=await s.auth.signUp({email:email.value.trim(),password:password.value});if(r.error)throw r.error;account.textContent="👤 "+(r.data.user?.email||email.value.trim());status.textContent=r.data.session?"Account creato ✓":"Account creato. Controlla l'email per confermare."}catch(e){status.textContent=e.message||"Errore di registrazione."}};
+ getClient().then(async s=>{const r=await s.auth.getSession();if(r.data.session?.user?.email)account.textContent="👤 "+r.data.session.user.email}).catch(()=>{});
+})();
 </script>
+
+<div id="coachcalcio-login-modal" aria-hidden="true"><div class="login-box"><button class="login-close" id="loginClose" aria-label="Chiudi">×</button><h3>👤 Accedi a CoachCalcio</h3><p>Accedi oppure crea il tuo account.</p><input id="loginEmail" type="email" autocomplete="email" placeholder="Email"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"><div class="login-actions"><button id="loginBtn">Accedi</button><button id="signupBtn" class="secondary">Registrati</button></div><div class="login-status" id="loginStatus"></div></div></div>
 </body>
 </html>
