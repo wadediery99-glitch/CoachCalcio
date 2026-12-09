@@ -103,8 +103,39 @@ main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padd
 <div class="footer">CoachCalcio · Il tuo assistente AI per il calcio</div>
 </main>
 <script>
+const translations={
+"Italiano":{assistant:"Assistente AI",premium:"Premium",tools:"Strumenti",home:"Home",language:"Lingua",kicker:"✦ ASSISTENTE AI PER ALLENATORI",title1:"Il tuo calcio.",title2:"Più semplice.",title3:"Più organizzato.",desc:"Progetta allenamenti, crea esercizi e trova idee tattiche in pochi secondi con CoachCalcio.",try:"Prova l'assistente AI",discover:"Scopri Premium",start:"Inizia da qui",quick:"Tre strumenti rapidi",u15:"Allenamento U15",u15d:"Una seduta completa, con tempi e obiettivi.",press:"Migliora il pressing",pressd:"Principi ed esercizi pratici da portare in campo.",pass:"3 esercizi per il passaggio",passd:"Idee semplici e immediate per la squadra.",chat:"Assistente CoachCalcio",empty:"Scrivi una richiesta oppure scegli uno degli strumenti qui sopra.",send:"Invia ➤",thinking:"CoachCalcio sta pensando...",premiumTitle:"Più strumenti. Meno tempo perso.",premiumDesc:"Porta la preparazione dei tuoi allenamenti a un livello superiore con l'accesso Premium.",activate:"Attiva Premium — 4 €/mese"},
+"English":{assistant:"AI Assistant",premium:"Premium",tools:"Tools",home:"Home",language:"Language",kicker:"✦ AI ASSISTANT FOR COACHES",title1:"Your football.",title2:"Simpler.",title3:"More organized.",desc:"Plan training sessions, create drills and find tactical ideas in seconds with CoachCalcio.",try:"Try the AI assistant",discover:"Discover Premium",start:"Start here",quick:"Three quick tools",u15:"U15 Training",u15d:"A complete session with timings and objectives.",press:"Improve pressing",pressd:"Practical principles and drills for the team.",pass:"3 passing drills",passd:"Simple, immediate ideas for your team.",chat:"CoachCalcio Assistant",empty:"Write a request or choose one of the tools above.",send:"Send ➤",thinking:"CoachCalcio is thinking...",premiumTitle:"More tools. Less wasted time.",premiumDesc:"Take your training preparation to the next level with Premium access.",activate:"Activate Premium — €4/month"},
+"Français":{assistant:"Assistant IA",premium:"Premium",tools:"Outils",home:"Accueil",language:"Langue",kicker:"✦ ASSISTANT IA POUR ENTRAÎNEURS",title1:"Votre football.",title2:"Plus simple.",title3:"Plus organisé.",desc:"Préparez vos entraînements, créez des exercices et trouvez des idées tactiques en quelques secondes avec CoachCalcio.",try:"Essayer l'assistant IA",discover:"Découvrir Premium",start:"Commencez ici",quick:"Trois outils rapides",u15:"Entraînement U15",u15d:"Une séance complète avec durées et objectifs.",press:"Améliorer le pressing",pressd:"Principes et exercices pratiques pour l'équipe.",pass:"3 exercices de passes",passd:"Des idées simples et immédiates pour l'équipe.",chat:"Assistant CoachCalcio",empty:"Écrivez une demande ou choisissez un outil ci-dessus.",send:"Envoyer ➤",thinking:"CoachCalcio réfléchit...",premiumTitle:"Plus d'outils. Moins de temps perdu.",premiumDesc:"Passez votre préparation des entraînements au niveau supérieur avec Premium.",activate:"Activer Premium — 4 €/mois"}
+};
+function applyLanguage(){
+ const t=translations[language.value]||translations["Italiano"];
+ document.querySelectorAll(".menu a")[0].textContent="🤖 "+t.assistant;
+ document.querySelectorAll(".menu a")[1].textContent="⭐ "+t.premium;
+ document.querySelectorAll(".menu a")[2].textContent="⚡ "+t.tools;
+ document.querySelectorAll(".menu a")[3].textContent="🏠 "+t.home;
+ document.querySelector(".lang-box label").textContent="🌍 "+t.language;
+ document.querySelector(".kicker").textContent=t.kicker;
+ const h1=document.querySelector("h1"); h1.innerHTML=t.title1+"<br><em>"+t.title2+"</em> "+t.title3;
+ document.querySelector(".hero p").textContent=t.desc;
+ document.querySelector(".hero-actions .primary").textContent=t.try;
+ document.querySelector(".hero-actions .secondary").textContent=t.discover;
+ document.querySelector(".section-head h2").textContent=t.start;
+ document.querySelector(".section-head p").textContent=t.quick;
+ const cards=document.querySelectorAll(".tool");
+ cards[0].querySelector("strong").textContent=t.u15; cards[0].querySelector("small").textContent=t.u15d;
+ cards[1].querySelector("strong").textContent=t.press; cards[1].querySelector("small").textContent=t.pressd;
+ cards[2].querySelector("strong").textContent=t.pass; cards[2].querySelector("small").textContent=t.passd;
+ document.querySelector(".chat-title").textContent="💬 "+t.chat;
+ if(empty) empty.textContent=t.empty;
+ sendButton.textContent=t.send;
+ document.querySelector(".premium h2").textContent=t.premiumTitle;
+ document.querySelector(".premium p").textContent=t.premiumDesc;
+ document.querySelector(".premium-button").textContent=t.activate;
+ localStorage.setItem("coachcalcio-language",language.value);
+}
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
-const messages=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("message"),statusEl=document.getElementById("status"),sendButton=document.getElementById("sendButton"),empty=document.getElementById("empty"),language=document.getElementById("language");
+const messages=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("message"),statusEl=document.getElementById("status"),sendButton=document.getElementById("sendButton"),empty=document.getElementById("empty"),language=document.getElementById("language"); const savedLanguage=localStorage.getItem("coachcalcio-language"); if(savedLanguage&&[...language.options].some(o=>o.value===savedLanguage)) language.value=savedLanguage;
 function addMessage(text,type){
 if(empty)empty.remove();
 const div=document.createElement("div");
@@ -139,7 +170,7 @@ async function sendMessage(text){text=text.trim();if(!text)return;const selected
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
 document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.prompt;input.focus();document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});}));
 input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
-document.getElementById("menuBtn").onclick=function(){document.getElementById("menu").classList.toggle("open");};
+language.addEventListener("change",applyLanguage); applyLanguage(); document.getElementById("menuBtn").onclick=function(){document.getElementById("menu").classList.toggle("open");};
 document.querySelectorAll(".menu a").forEach(function(a){a.onclick=function(){document.getElementById("menu").classList.remove("open");};});
 </script>
 </body>
