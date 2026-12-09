@@ -209,10 +209,11 @@ document.querySelectorAll(".menu a").forEach(function(a){a.onclick=function(){do
  document.getElementById("loginBtn").onclick=async()=>{try{status.textContent="Accesso in corso...";const s=await getClient(),r=await s.auth.signInWithPassword({email:email.value.trim(),password:password.value});if(r.error)throw r.error;account.textContent="👤 "+(r.data.user?.email||email.value.trim());status.textContent="Accesso effettuato ✓";setTimeout(close,700)}catch(e){status.textContent=e.message||"Errore di accesso."}};
  document.getElementById("signupBtn").type="button"; document.getElementById("loginBtn").type="button";
  document.getElementById("signupBtn").onclick=async(e)=>{e.preventDefault();try{const em=email.value.trim(),pw=password.value;if(!em||!pw){status.textContent="Inserisci email e password.";return}if(pw.length<6){status.textContent="La password deve avere almeno 6 caratteri.";return}status.textContent="Creazione account...";
- const resp=await fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})});
- const data=await resp.json();if(!resp.ok)throw new Error(data?.msg||data?.message||data?.error_description||"Registrazione non riuscita.");
+ const s=await getClient();
+ const {data,error}=await s.auth.signUp({email:em,password:pw,options:{emailRedirectTo:"https://wadediery99-glitch.github.io/CoachCalcio/"}});
+ if(error)throw error;
  account.textContent="👤 "+(data?.user?.email||em);
- status.textContent=data?.access_token?"Account creato e accesso effettuato ✓":"Account creato ✓ Controlla la tua email per confermare.";
+ status.textContent=data?.session?"Account creato e accesso effettuato ✓":"Account creato ✓ Controlla la tua email per confermare.";
  }catch(e){status.textContent=e.message||"Errore di registrazione."}};
 
  getClient().then(async s=>{const r=await s.auth.getSession();if(r.data.session?.user?.email)account.textContent="👤 "+r.data.session.user.email}).catch(()=>{});
