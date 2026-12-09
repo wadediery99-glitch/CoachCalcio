@@ -40,7 +40,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.02;letter-spacing:-2.5px;max-wid
 .online{font-size:11px;color:#83e0b0;display:flex;align-items:center;gap:5px}
 .online:before{content:"";width:7px;height:7px;border-radius:50%;background:#55d995}
 .messages{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto}
-.msg{padding:14px 15px;border-radius:15px;line-height:1.55;white-space:pre-wrap}
+.msg{padding:14px 15px;border-radius:15px;line-height:1.6;white-space:normal}.msg strong{color:#fff}.msg h3{margin:0 0 10px;font-size:17px}.copy{position:absolute;right:10px;bottom:10px;border:1px solid #334866;background:#21324d;color:#dce5f4;border-radius:8px;padding:6px 9px;font-size:11px}.ai{position:relative;padding-bottom:42px}
 .user{background:#193154;align-self:flex-end;max-width:88%}
 .ai{background:#17243a;border:1px solid #293b57;max-width:96%}
 .empty{padding:22px 10px;text-align:center;color:#75849b;font-size:14px}
@@ -101,7 +101,36 @@ main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padd
 <script>
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
 const messages=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("message"),statusEl=document.getElementById("status"),sendButton=document.getElementById("sendButton"),empty=document.getElementById("empty");
-function addMessage(text,type){if(empty)empty.remove();const div=document.createElement("div");div.className="msg "+type;div.textContent=text;messages.appendChild(div);div.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function addMessage(text,type){
+if(empty)empty.remove();
+const div=document.createElement("div");
+div.className="msg "+type;
+if(type==="ai"){
+  const parts=text.split(/(\\*\\*[^*]+\\*\\*)/g);
+  parts.forEach(part=>{
+    if(part.startsWith("**")&&part.endsWith("**")){
+      const strong=document.createElement("strong");
+      strong.textContent=part.slice(2,-2);
+      div.appendChild(strong);
+    }else{
+      const lines=part.split("\\n");
+      lines.forEach((line,i)=>{
+        if(i)div.appendChild(document.createElement("br"));
+        div.appendChild(document.createTextNode(line));
+      });
+    }
+  });
+  const copy=document.createElement("button");
+  copy.className="copy";
+  copy.textContent="Copia";
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent="Copiato ✓";setTimeout(()=>copy.textContent="Copia",1200);}catch(e){}};
+  div.appendChild(copy);
+}else{
+  div.textContent=text;
+}
+messages.appendChild(div);
+div.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
 async function sendMessage(text){text=text.trim();if(!text)return;addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent="CoachCalcio sta pensando...";try{const response=await fetch(API_URL+"?message="+encodeURIComponent(text));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent="Riprova tra qualche secondo.";}finally{sendButton.disabled=false;input.focus();}}
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
 document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.prompt;input.focus();document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});}));
