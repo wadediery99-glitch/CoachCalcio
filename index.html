@@ -138,6 +138,9 @@ function applyLanguage(){
  document.querySelector(".premium h2").textContent=t.premiumTitle;
  document.querySelector(".premium p").textContent=t.premiumDesc;
  document.querySelector(".premium-button").textContent=t.activate;
+ input.placeholder = language.value==="Español" ? "Ej. Crea un entrenamiento U13 de 60 minutos..." : language.value==="Français" ? "Ex. Crée un entraînement U13 de 60 minutes..." : language.value==="Deutsch" ? "Z. B. Erstelle ein U13-Training von 60 Minuten..." : language.value==="English" ? "E.g. Create a 60-minute U13 training session..." : "Es. Crea un allenamento U13 di 60 minuti...";
+ statusEl.textContent = "";
+ document.documentElement.lang = language.value==="Español" ? "es" : language.value==="Français" ? "fr" : language.value==="Deutsch" ? "de" : language.value==="English" ? "en" : "it";
  localStorage.setItem("coachcalcio-language",language.value);
 }
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
@@ -180,7 +183,11 @@ document.querySelectorAll(".tool").forEach(button=>button.addEventListener("clic
  document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});
 }));
 input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
-language.addEventListener("change",applyLanguage); applyLanguage(); document.getElementById("menuBtn").onclick=function(){document.getElementById("menu").classList.toggle("open");};
+language.addEventListener("change",applyLanguage);
+language.addEventListener("input",applyLanguage);
+window.addEventListener("pageshow",applyLanguage);
+applyLanguage();
+document.getElementById("menuBtn").onclick=function(){document.getElementById("menu").classList.toggle("open");};
 document.querySelectorAll(".menu a").forEach(function(a){a.onclick=function(){document.getElementById("menu").classList.remove("open");};});
 </script>
 </body>
