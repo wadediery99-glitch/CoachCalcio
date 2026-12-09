@@ -3,63 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoachCalcio</title>
+<meta name="theme-color" content="#0b1220">
+<title>CoachCalcio — Assistente AI per il calcio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#fff}
-header{padding:20px;border-bottom:1px solid #26324a}
-.brand{font-size:24px;font-weight:bold}
-main{max-width:900px;margin:auto;padding:25px 18px}
-.hero{text-align:center;padding:35px 0 20px}
-h1{font-size:38px;margin:0 0 12px}
-p{color:#b9c5d8;font-size:17px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
-button{border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:bold;cursor:pointer}
-.tool{background:#17233a;color:white;border:1px solid #2a3955}
-.messages{display:flex;flex-direction:column;gap:12px;margin:20px 0}
-.msg{padding:15px;border-radius:14px;white-space:pre-wrap;line-height:1.5}
-.user{background:#1b3154;align-self:flex-end;max-width:85%}
-.ai{background:#17233a;border:1px solid #2a3955;max-width:95%}
-form{display:flex;gap:10px;padding:12px 0}
-textarea{flex:1;min-height:55px;border-radius:12px;border:1px solid #33425f;background:#111b2d;color:white;padding:14px;font:inherit}
-.send{background:#5b4bff;color:white;min-width:100px}
-.status{text-align:center;color:#91a0b7;font-size:13px}
-.premium{margin-top:25px;padding:20px;border:1px solid #33425f;border-radius:16px;background:#111b2d;text-align:center}
-.premium h2{margin:0 0 8px}
-.premium-button{display:inline-block;margin-top:12px;background:#5b4bff;color:white;text-decoration:none;border-radius:12px;padding:14px 22px;font-weight:bold}
-@media(max-width:650px){h1{font-size:30px}.tools{grid-template-columns:1fr}form{flex-direction:column}.send{width:100%}}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#080f1c;color:#fff}
+header{position:sticky;top:0;z-index:10;padding:15px 18px;border-bottom:1px solid #26324a;background:rgba(8,15,28,.94);backdrop-filter:blur(10px)}
+.nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.4px}
+.badge{font-size:12px;padding:7px 10px;border-radius:999px;background:#16243c;border:1px solid #2d4163;color:#b9c9e5}
+main{max-width:980px;margin:auto;padding:20px 18px 45px}
+.hero{text-align:center;padding:45px 0 25px}
+.eyebrow{display:inline-block;margin-bottom:15px;padding:8px 12px;border-radius:999px;background:#171d42;border:1px solid #3c45a0;color:#cdd0ff;font-size:13px;font-weight:bold}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.04;margin:0 auto 15px;max-width:780px;letter-spacing:-1.5px}
+.hero p{max-width:650px;margin:0 auto;color:#aebbd0;font-size:18px;line-height:1.55}
+.tools-title{font-size:18px;margin:15px 0 12px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
+button{border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:bold;cursor:pointer}
+.tool{background:linear-gradient(180deg,#1a2945,#142139);color:#fff;border:1px solid #304463;text-align:left;min-height:82px;transition:transform .15s,border-color .15s}
+.tool:hover{transform:translateY(-2px);border-color:#5b4bff}
+.tool span{display:block;color:#9eacc2;font-size:12px;margin-top:7px;font-weight:normal}
+.chat{border:1px solid #273754;border-radius:20px;background:#0e1728;padding:18px}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.chat-head h2{margin:0;font-size:20px}
+.chat-head small{color:#8e9db5}
+.messages{display:flex;flex-direction:column;gap:12px;margin:14px 0;min-height:12px}
+.msg{padding:15px 16px;border-radius:16px;white-space:pre-wrap;line-height:1.55;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.user{background:#1b3154;align-self:flex-end;max-width:88%}
+.ai{background:#17233a;border:1px solid #2a3955;max-width:96%}
+form{display:flex;gap:10px;padding:10px 0 4px}
+textarea{flex:1;min-height:64px;max-height:180px;resize:vertical;border-radius:14px;border:1px solid #33425f;background:#0a1322;color:#fff;padding:15px;font:inherit;outline:none}
+textarea:focus{border-color:#5b4bff;box-shadow:0 0 0 3px rgba(91,75,255,.15)}
+.send{background:linear-gradient(135deg,#6a55ff,#5140ed);color:#fff;min-width:105px}
+.send:disabled{opacity:.55;cursor:not-allowed}
+.status{text-align:center;color:#91a0b7;font-size:13px;min-height:18px;padding:4px}
+.premium{margin-top:24px;padding:26px;border:1px solid #3d3f75;border-radius:20px;background:linear-gradient(145deg,#141b35,#10182a);text-align:center;box-shadow:0 15px 45px rgba(0,0,0,.18)}
+.premium-label{display:inline-block;color:#d9d5ff;font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.premium h2{margin:0 0 8px;font-size:27px}
+.premium p{color:#aebbd0;font-size:16px;line-height:1.5;margin:0 auto;max-width:560px}
+.premium ul{list-style:none;padding:0;margin:18px auto;display:grid;gap:8px;max-width:420px;color:#d9e1ef}
+.premium li:before{content:"✓";color:#9e92ff;font-weight:bold;margin-right:8px}
+.premium-button{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#6a55ff,#5140ed);color:#fff;text-decoration:none;border-radius:14px;padding:15px 24px;font-weight:bold}
+.footer{text-align:center;color:#65748c;font-size:12px;padding-top:25px}
+@media(max-width:700px){.tools{grid-template-columns:1fr}.tool{min-height:0}form{flex-direction:column}.send{width:100%;min-height:52px}.chat{padding:14px}.hero{padding-top:32px}}
 </style>
 </head>
 <body>
-<header><div class="brand">⚽ CoachCalcio</div></header>
+<header>
+<div class="nav">
+<div class="brand">⚽ CoachCalcio</div>
+<div class="badge">AI per allenatori</div>
+</div>
+</header>
 <main>
 <section class="hero">
-<h1>Il tuo assistente AI per il calcio</h1>
-<p>Crea allenamenti, esercizi e idee tattiche con CoachCalcio.</p>
+<div class="eyebrow">IL TUO ASSISTENTE AI</div>
+<h1>Allena meglio. Prepara prima. Vinci insieme.</h1>
+<p>Crea allenamenti, esercizi e idee tattiche personalizzate con CoachCalcio.</p>
 </section>
+
+<div class="tools-title">⚡ Parti da una richiesta</div>
 <section class="tools">
-<button class="tool" data-prompt="Crea un allenamento completo per una squadra U15 di calcio.">Crea un allenamento U15</button>
-<button class="tool" data-prompt="Come posso migliorare il pressing di una squadra di calcio?">Come migliorare il pressing?</button>
-<button class="tool" data-prompt="Dammi 3 esercizi per migliorare il passaggio nel calcio.">3 esercizi per il passaggio</button>
+<button class="tool" data-prompt="Crea un allenamento completo per una squadra U15 di calcio.">🏃 Allenamento U15<span>Una seduta completa e organizzata</span></button>
+<button class="tool" data-prompt="Come posso migliorare il pressing di una squadra di calcio?">🎯 Migliora il pressing<span>Principi ed esercizi pratici</span></button>
+<button class="tool" data-prompt="Dammi 3 esercizi per migliorare il passaggio nel calcio.">⚽ 3 esercizi per il passaggio<span>Idee semplici da usare in campo</span></button>
 </section>
+
+<section class="chat">
+<div class="chat-head"><h2>💬 Assistente CoachCalcio</h2><small>Online</small></div>
 <section id="messages" class="messages"></section>
 <form id="chatForm">
 <textarea id="message" placeholder="Scrivi la tua richiesta..." required></textarea>
-<button class="send" type="submit">Invia</button>
+<button class="send" id="sendButton" type="submit">Invia</button>
 </form>
 <div id="status" class="status"></div>
+</section>
+
 <section class="premium">
+<div class="premium-label">⭐ Premium</div>
 <h2>CoachCalcio Premium</h2>
-<p>Accesso agli strumenti AI di CoachCalcio — 4 € / mese.</p>
+<p>Porta il tuo modo di allenare a un livello superiore.</p>
+<ul>
+<li>Accesso agli strumenti AI di CoachCalcio</li>
+<li>Allenamenti ed esercizi personalizzati</li>
+<li>Idee tattiche più rapide da preparare</li>
+</ul>
 <a class="premium-button" href="https://buy.stripe.com/3cI14naQN3cNdDK0zW00000" target="_blank" rel="noopener">Attiva Premium — 4 €/mese</a>
 </section>
+<div class="footer">CoachCalcio · Assistente AI per il calcio</div>
 </main>
+
 <script>
 const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
 const messages=document.getElementById("messages");
 const form=document.getElementById("chatForm");
 const input=document.getElementById("message");
 const statusEl=document.getElementById("status");
+const sendButton=document.getElementById("sendButton");
+
 function addMessage(text,type){
   const div=document.createElement("div");
   div.className="msg "+type;
@@ -67,35 +109,48 @@ function addMessage(text,type){
   messages.appendChild(div);
   div.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+
 async function sendMessage(text){
   text=text.trim();
   if(!text)return;
   addMessage(text,"user");
   input.value="";
+  sendButton.disabled=true;
   statusEl.textContent="CoachCalcio sta pensando...";
   try{
     const url=API_URL+"?message="+encodeURIComponent(text);
     const response=await fetch(url);
     const data=await response.json();
-    if(!response.ok){
-      throw new Error(data?.details||data?.error||"Errore del server");
-    }
+    if(!response.ok) throw new Error(data?.details||data?.error||"Errore del server");
     addMessage(data.reply||"Non ho ricevuto una risposta.","ai");
     statusEl.textContent="";
   }catch(error){
     addMessage("Errore di collegamento: "+error.message,"ai");
     statusEl.textContent="Controlla il collegamento al backend.";
+  }finally{
+    sendButton.disabled=false;
+    input.focus();
   }
 }
+
 form.addEventListener("submit",function(e){
   e.preventDefault();
   sendMessage(input.value);
 });
+
 document.querySelectorAll(".tool").forEach(function(button){
   button.addEventListener("click",function(){
     input.value=button.dataset.prompt;
     input.focus();
+    input.scrollIntoView({behavior:"smooth",block:"center"});
   });
+});
+
+input.addEventListener("keydown",function(e){
+  if(e.key==="Enter" && !e.shiftKey){
+    e.preventDefault();
+    form.requestSubmit();
+  }
 });
 </script>
 </body>
