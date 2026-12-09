@@ -10,7 +10,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,Arial,sans-serif;background:#07101d;color:#fff}
 header{position:sticky;top:0;z-index:20;background:rgba(7,16,29,.9);backdrop-filter:blur(16px);border-bottom:1px solid #1c2a40}
-.nav{max-width:1080px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.nav{max-width:1080px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:relative}.menu-wrap{position:relative}.menu-btn{background:#101b2c;border:1px solid #30415f;color:#fff;border-radius:10px;padding:9px 12px;font-size:20px;line-height:1}.menu{display:none;position:absolute;right:0;top:48px;width:210px;background:#101b2c;border:1px solid #30415f;border-radius:14px;padding:8px;box-shadow:0 15px 40px rgba(0,0,0,.4)}.menu.open{display:block}.menu a{display:block;color:#e8eef8;text-decoration:none;padding:12px;border-radius:9px;font-size:14px}.menu a:hover{background:#1b2b45}
 .brand{font-size:23px;font-weight:800;letter-spacing:-.5px}
 .brand span{color:#7b6cff}
 .nav-cta{color:#fff;text-decoration:none;background:#5b4bff;padding:10px 15px;border-radius:10px;font-size:13px;font-weight:700}
@@ -64,16 +64,16 @@ main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padd
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">⚽ Coach<span>Calcio</span></div><a class="nav-cta" href="#premium">Scopri Premium</a></div></header>
+<header><div class="nav"><div class="brand">⚽ Coach<span>Calcio</span></div><div class="menu-wrap"><button class="menu-btn" id="menuBtn" aria-label="Apri menu">☰</button><nav class="menu" id="menu"><a href="#assistant">🤖 Assistente AI</a><a href="#premium">⭐ Premium</a><a href="#start">⚡ Strumenti</a><a href="#home">🏠 Home</a></nav></div></div></header>
 <main>
-<section class="hero">
+<section class="hero" id="home">
 <div class="kicker">✦ ASSISTENTE AI PER ALLENATORI</div>
 <h1>Il tuo calcio.<br><em>Più semplice.</em> Più organizzato.</h1>
 <p>Progetta allenamenti, crea esercizi e trova idee tattiche in pochi secondi con CoachCalcio.</p>
 <div class="hero-actions"><a class="primary" href="#assistant">Prova l'assistente AI</a><a class="secondary" href="#premium">Scopri Premium</a></div>
 </section>
 
-<section class="section">
+<section class="section" id="start">
 <div class="section-head"><h2>Inizia da qui</h2><p>Tre strumenti rapidi</p></div>
 <div class="tools">
 <button class="tool" data-prompt="Crea un allenamento completo per una squadra U15 di calcio."><div class="icon">🏃</div><strong>Allenamento U15</strong><small>Una seduta completa, con tempi e obiettivi.</small></button>
@@ -134,7 +134,7 @@ div.scrollIntoView({behavior:"smooth",block:"nearest"});
 async function sendMessage(text){text=text.trim();if(!text)return;addMessage(text,"user");input.value="";sendButton.disabled=true;statusEl.textContent="CoachCalcio sta pensando...";try{const response=await fetch(API_URL+"?message="+encodeURIComponent(text));const data=await response.json();if(!response.ok)throw new Error(data?.details||data?.error||"Errore del server");addMessage(data.reply||"Non ho ricevuto una risposta.","ai");statusEl.textContent="";}catch(error){addMessage("Errore di collegamento: "+error.message,"ai");statusEl.textContent="Riprova tra qualche secondo.";}finally{sendButton.disabled=false;input.focus();}}
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
 document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.prompt;input.focus();document.getElementById("assistant").scrollIntoView({behavior:"smooth",block:"start"});}));
-input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("menu").classList.toggle("open"));\ndocument.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>document.getElementById("menu").classList.remove("open")));\ninput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 </script>
 </body>
 </html>
