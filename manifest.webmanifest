@@ -1,10 +1,10 @@
 {
-  "id": "/CoachCalcio/",
+  "id": "/",
   "name": "CoachCalcio",
   "short_name": "CoachCalcio",
   "description": "Il tuo assistente AI per il calcio.",
-  "start_url": "/CoachCalcio/",
-  "scope": "/CoachCalcio/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -45,8 +45,5 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "serviceworker": {
-    "src": "service-worker.js"
-  }
+  ]
 }
