@@ -187,7 +187,7 @@ function applyLanguage(){
  document.documentElement.lang = language.value==="Español" ? "es" : language.value==="Français" ? "fr" : language.value==="Deutsch" ? "de" : language.value==="English" ? "en" : "it";
  localStorage.setItem("coachcalcio-language",language.value);
 }
-const API_URL="https://lglicjcstvezoqbnzgeq.supabase.co/functions/v1/quick-api";
+const API_URL="https://lglicjctvezoqbnzgeq.supabase.co/functions/v1/quick-api";
 const messages=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("message"),statusEl=document.getElementById("status"),sendButton=document.getElementById("sendButton"),empty=document.getElementById("empty"),language=document.getElementById("language"); const savedLanguage=localStorage.getItem("coachcalcio-language"); if(savedLanguage&&[...language.options].some(o=>o.value===savedLanguage)) language.value=savedLanguage;
 function addMessage(text,type){
 if(empty)empty.remove();
