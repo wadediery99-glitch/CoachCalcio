@@ -63,11 +63,22 @@ textarea:focus{border-color:#6b59ff;box-shadow:0 0 0 3px rgba(107,89,255,.14)}
 main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padding:52px 5px 38px}h1{letter-spacing:-1.6px}.hero p{font-size:16px}.tools{grid-template-columns:1fr}.tool{min-height:105px}.icon{margin-bottom:10px}form{flex-direction:column}.send{min-height:52px}.chat{padding:13px}.benefits{flex-direction:column;gap:9px}
 }
 
-#coachcalcio-login-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}#coachcalcio-login-modal.open{display:flex}.login-box{width:min(420px,100%);box-sizing:border-box;background:#101b2d;border:1px solid #40506d;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-box h3{margin:0 0 8px;font-size:25px}.login-box p{color:#aab6c9;margin:0 0 16px}.login-box input{width:100%;box-sizing:border-box;margin:7px 0;padding:14px;border-radius:12px;border:1px solid #3a4964;background:#091322;color:#fff;font-size:16px}.login-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.login-actions button{border:0;border-radius:12px;padding:13px;font-weight:700;cursor:pointer;background:#5b45f5;color:#fff}.login-actions .secondary{background:#1b2a42}.login-close{float:right;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}.login-status{min-height:22px;margin-top:12px;color:#aab6c9;font-size:14px}</style>
+#coachcalcio-login-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}#coachcalcio-login-modal.open{display:flex}.login-box{width:min(420px,100%);box-sizing:border-box;background:#101b2d;border:1px solid #40506d;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-box h3{margin:0 0 8px;font-size:25px}.login-box p{color:#aab6c9;margin:0 0 16px}.login-box input{width:100%;box-sizing:border-box;margin:7px 0;padding:14px;border-radius:12px;border:1px solid #3a4964;background:#091322;color:#fff;font-size:16px}.login-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.login-actions button{border:0;border-radius:12px;padding:13px;font-weight:700;cursor:pointer;background:#5b45f5;color:#fff}.login-actions .secondary{background:#1b2a42}.login-close{float:right;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}.login-status{min-height:22px;margin-top:12px;color:#aab6c9;font-size:14px}
+.video-section{margin-top:28px}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.video-card{border:1px solid #293b57;border-radius:18px;background:linear-gradient(145deg,#132139,#0e1929);overflow:hidden}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#081220}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-info{padding:15px}
+.video-info strong{display:block;font-size:15px;margin-bottom:7px}
+.video-info small{color:#8f9db3;line-height:1.45}
+.video-link{display:inline-block;margin-top:10px;color:#c9c7ff;text-decoration:none;font-size:12px;font-weight:700}
+@media(max-width:720px){.video-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="nav"><div class="brand">⚽ Coach<span>Calcio</span></div><div class="menu-wrap"><button class="menu-btn" id="menuBtn" aria-label="Apri menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button><nav class="menu" id="menu">
-<a href="#assistant">🤖 Assistente AI</a><a href="#premium">⭐ Premium</a><a href="#start">⚡ Strumenti</a><a href="#home">🏠 Home</a>
+<a href="#assistant">🤖 Assistente AI</a><a href="#videos">🎥 Video Lezioni</a><a href="#premium">⭐ Premium</a><a href="#start">⚡ Strumenti</a><a href="#home">🏠 Home</a>
 <div class="lang-box"><label for="language">🌍 Lingua</label><select id="language">
 <option value="Italiano">🇮🇹 Italiano</option><option value="English">🇬🇧 English</option><option value="Español">🇪🇸 Español</option><option value="Français">🇫🇷 Français</option><option value="Deutsch">🇩🇪 Deutsch</option><option value="Português">🇵🇹 Português</option><option value="Nederlands">🇳🇱 Nederlands</option><option value="Polski">🇵🇱 Polski</option><option value="Română">🇷🇴 Română</option><option value="Ελληνικά">🇬🇷 Ελληνικά</option><option value="Türkçe">🇹🇷 Türkçe</option><option value="العربية">🇸🇦 العربية</option><option value="עברית">🇮🇱 עברית</option><option value="فارسی">🇮🇷 فارسی</option><option value="हिन्दी">🇮🇳 हिन्दी</option><option value="বাংলা">🇧🇩 বাংলা</option><option value="اردو">🇵🇰 اردو</option><option value="中文">🇨🇳 中文</option><option value="日本語">🇯🇵 日本語</option><option value="한국어">🇰🇷 한국어</option><option value="Tiếng Việt">🇻🇳 Tiếng Việt</option><option value="ไทย">🇹🇭 ไทย</option><option value="Bahasa Indonesia">🇮🇩 Bahasa Indonesia</option><option value="Malay">🇲🇾 Malay</option><option value="Filipino">🇵🇭 Filipino</option><option value="Українська">🇺🇦 Українська</option><option value="Svenska">🇸🇪 Svenska</option><option value="Dansk">🇩🇰 Dansk</option><option value="Norsk">🇳🇴 Norsk</option><option value="Suomi">🇫🇮 Suomi</option><option value="Čeština">🇨🇿 Čeština</option><option value="Magyar">🇭🇺 Magyar</option></select></div>
 </nav></div></div></header>
@@ -85,6 +96,25 @@ main{padding:0 13px 35px}.nav{padding:14px 15px}.nav-cta{display:none}.hero{padd
 <button class="tool" data-prompt="Crea un allenamento completo per una squadra U15 di calcio."><div class="icon">🏃</div><strong>Allenamento U15</strong><small>Una seduta completa, con tempi e obiettivi.</small></button>
 <button class="tool" data-prompt="Come posso migliorare il pressing di una squadra di calcio?"><div class="icon">🎯</div><strong>Migliora il pressing</strong><small>Principi ed esercizi pratici da portare in campo.</small></button>
 <button class="tool" data-prompt="Dammi 3 esercizi per migliorare il passaggio nel calcio."><div class="icon">⚽</div><strong>3 esercizi per il passaggio</strong><small>Idee semplici e immediate per la squadra.</small></button>
+</div>
+</section>
+
+
+<section class="section video-section" id="videos">
+<div class="section-head"><h2 id="videoTitle">🎥 Video Lezioni</h2><p id="videoSubtitle">Impara e porta subito l'esercizio in campo</p></div>
+<div class="video-grid">
+<div class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/LhfagzF9Zzo" title="4 Player Passing Drill - One Touch Passing and Pressing" loading="lazy" allowfullscreen></iframe></div>
+<div class="video-info"><strong id="video1Title">Passaggio e pressione</strong><small id="video1Desc">Esercizio per migliorare il passaggio a un tocco e la pressione.</small><a class="video-link" href="https://www.youtube.com/watch?v=LhfagzF9Zzo" target="_blank" rel="noopener">▶ Guarda su YouTube</a></div>
+</div>
+<div class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/SeUG6yNSvC4" title="Soccer Training Passing Drill with Pressing Behavior" loading="lazy" allowfullscreen></iframe></div>
+<div class="video-info"><strong id="video2Title">Passaggio e costruzione</strong><small id="video2Desc">Un'esercitazione con passaggio, costruzione e comportamento in pressione.</small><a class="video-link" href="https://www.youtube.com/watch?v=SeUG6yNSvC4" target="_blank" rel="noopener">▶ Guarda su YouTube</a></div>
+</div>
+<div class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/IfXEipELosI" title="How to Coach Shooting Finishing in Soccer" loading="lazy" allowfullscreen></iframe></div>
+<div class="video-info"><strong id="video3Title">Tiro e finalizzazione</strong><small id="video3Desc">Una lezione pratica per allenare tecnica di tiro e finalizzazione.</small><a class="video-link" href="https://www.youtube.com/watch?v=IfXEipELosI" target="_blank" rel="noopener">▶ Guarda su YouTube</a></div>
+</div>
 </div>
 </section>
 
@@ -141,6 +171,20 @@ const benefitMap={
 "Čeština":["Personalizované tréninky","Cvičení a taktika","AI asistent"],
 "Magyar":["Személyre szabott edzések","Gyakorlatok és taktika","AI-asszisztens"]
 };
+
+const videoTranslations={
+"Italiano":["🎥 Video Lezioni","Impara e porta subito l'esercizio in campo","Passaggio e pressione","Esercizio per migliorare il passaggio a un tocco e la pressione.","Passaggio e costruzione","Un'esercitazione con passaggio, costruzione e comportamento in pressione.","Tiro e finalizzazione","Una lezione pratica per allenare tecnica di tiro e finalizzazione.","▶ Guarda su YouTube"],
+"English":["🎥 Video Lessons","Learn and take the exercise straight to the pitch","Passing and pressing","A drill to improve one-touch passing and pressing.","Passing and build-up","A drill combining passing, build-up play and pressing.","Shooting and finishing","A practical lesson for shooting technique and finishing.","▶ Watch on YouTube"],
+"Français":["🎥 Leçons vidéo","Apprenez et mettez l'exercice en pratique sur le terrain","Passe et pressing","Un exercice pour améliorer la passe en une touche et le pressing.","Passe et construction","Un exercice combinant passe, construction et pressing.","Tir et finition","Une leçon pratique sur la technique de tir et la finition.","▶ Voir sur YouTube"],
+"Español":["🎥 Lecciones en vídeo","Aprende y lleva el ejercicio directamente al campo","Pase y presión","Un ejercicio para mejorar el pase de primera y la presión.","Pase y construcción","Un ejercicio que combina pase, construcción y presión.","Tiro y finalización","Una lección práctica para mejorar el tiro y la finalización.","▶ Ver en YouTube"]
+};
+function applyVideoLanguage(){
+ const v=videoTranslations[language.value]||videoTranslations["Italiano"];
+ const ids=["videoTitle","videoSubtitle","video1Title","video1Desc","video2Title","video2Desc","video3Title","video3Desc"];
+ ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=v[i];});
+ document.querySelectorAll(".video-link").forEach(el=>el.textContent=v[8]);
+}
+
 function applyLanguage(){
  const t=translations[language.value]||translations["Italiano"];
  document.querySelectorAll(".menu a")[0].textContent="🤖 "+t.assistant;
@@ -184,6 +228,7 @@ function applyLanguage(){
  benefits.forEach((el,i)=>{if(benefitTexts[i])el.textContent=benefitTexts[i];});
  input.placeholder = language.value==="Español" ? "Ej. Crea un entrenamiento U13 de 60 minutos..." : language.value==="Français" ? "Ex. Crée un entraînement U13 de 60 minutes..." : language.value==="Deutsch" ? "Z. B. Erstelle ein U13-Training von 60 Minuten..." : language.value==="English" ? "E.g. Create a 60-minute U13 training session..." : "Es. Crea un allenamento U13 di 60 minuti...";
  statusEl.textContent = "";
+ applyVideoLanguage();
  document.documentElement.lang = language.value==="Español" ? "es" : language.value==="Français" ? "fr" : language.value==="Deutsch" ? "de" : language.value==="English" ? "en" : "it";
  localStorage.setItem("coachcalcio-language",language.value);
 }
